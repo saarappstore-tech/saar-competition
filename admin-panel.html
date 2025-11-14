@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مسابقة أفضل 10 كباتن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h1 {
+            color: #18B7B0;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .login-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #18B7B0;
+            box-shadow: 0 0 0 4px rgba(24, 183, 176, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(24, 183, 176, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 183, 176, 0.5);
+        }
+
+        .error-message {
+            background: #ffe6e6;
+            color: #dc3545;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Admin Panel */
+        .admin-container {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .admin-container.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .admin-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-title h1 {
+            color: #18B7B0;
+            font-size: 2rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+        }
+
+        .view-customer-btn {
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(24, 183, 176, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-customer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 183, 176, 0.5);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border-left: 5px solid #18B7B0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .stat-value {
+            color: #18B7B0;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* Add Captain Form */
+        .add-captain-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .add-captain-section h2 {
+            color: #18B7B0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #18B7B0;
+            box-shadow: 0 0 0 4px rgba(24, 183, 176, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #18B7B0;
+            margin: 15px auto;
+            display: block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(24, 183, 176, 0.3);
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(24, 183, 176, 0.5);
+        }
+
+        .admin-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            box-shadow: 0 5px 15px rgba(24, 183, 176, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(24, 183, 176, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.5);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+        }
+
+        /* Captains Table */
+        .captains-table-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .captains-table-section h2 {
+            color: #18B7B0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .captains-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .captains-table thead {
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+        }
+
+        .captains-table th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .captains-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .captains-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .captains-table tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .captain-avatar-small {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #18B7B0;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 5px;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 550px;
+            width: 90%;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            color: #18B7B0;
+            font-size: 1.8rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #dc3545;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .admin-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .table-container {
+                overflow-x: scroll;
+            }
+
+            .captains-table {
+                font-size: 0.9rem;
+            }
+
+            .captains-table th,
+            .captains-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>لوحة التحكم</h1>
+                <p>مسابقة أفضل 10 كباتن - شركة سار للتاكسي</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                كلمة المرور غير صحيحة!
+            </div>
+
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    🔓 دخول
+                </button>
+            </form>
+
+            <div style="margin-top: 20px; text-align: center; color: #999; font-size: 0.9rem;">
+                <p>كلمة المرور الافتراضية: <strong>saar2024</strong></p>
+                <p style="margin-top: 10px; font-size: 0.85rem;">يمكنك تغييرها من الكود</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-container" id="adminContainer">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="admin-title">
+                <span style="font-size: 2.5rem;">⚙️</span>
+                <h1>لوحة التحكم الإدارية</h1>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="customer-view.html" target="_blank" class="view-customer-btn">
+                    👁️ معاينة صفحة العملاء
+                </a>
+                <button class="logout-btn" onclick="logout()">
+                    🚪 تسجيل خروج
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>👨‍✈️ إجمالي الكباتن</h3>
+                <div class="stat-value" id="totalCaptains">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🚕 إجمالي الرحلات</h3>
+                <div class="stat-value" id="totalRides">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>⭐ أعلى رحلات</h3>
+                <div class="stat-value" id="topRides">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🎯 متوسط الرحلات</h3>
+                <div class="stat-value" id="avgRides">0</div>
+            </div>
+        </div>
+
+        <!-- Add Captain Form -->
+        <div class="add-captain-section">
+            <h2>➕ إضافة كابتن جديد</h2>
+
+            <div class="admin-form">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="captainName" placeholder="أدخل اسم الكابتن">
+                </div>
+                <div class="form-group">
+                    <label>عدد الرحلات</label>
+                    <input type="number" id="captainRides" placeholder="عدد الرحلات">
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة</label>
+                    <input type="text" id="captainPhoto" placeholder="أدخل رابط الصورة">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label>أو ارفع صورة من جهازك</label>
+                <div class="file-input-wrapper">
+                    <label for="photoUpload" class="file-input-label">
+                        📁 اختر صورة
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" onchange="handleFileUpload(event)">
+                </div>
+                <img id="imagePreview" class="image-preview" style="display: none;">
+            </div>
+
+            <div class="admin-buttons">
+                <button class="btn btn-primary" onclick="addCaptain()">
+                    ➕ إضافة كابتن
+                </button>
+                <button class="btn btn-secondary" onclick="sortCaptains()">
+                    🔄 إعادة ترتيب
+                </button>
+                <button class="btn btn-danger" onclick="resetData()">
+                    🗑️ مسح الكل
+                </button>
+            </div>
+        </div>
+
+        <!-- Captains Table -->
+        <div class="captains-table-section">
+            <h2>📋 قائمة الكباتن</h2>
+            <div class="table-container">
+                <table class="captains-table">
+                    <thead>
+                        <tr>
+                            <th>المركز</th>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>عدد الرحلات</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="captainsTableBody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعديل بيانات الكابتن</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="admin-form">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="editCaptainName">
+                </div>
+                <div class="form-group">
+                    <label>عدد الرحلات</label>
+                    <input type="number" id="editCaptainRides">
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة</label>
+                    <input type="text" id="editCaptainPhoto">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin: 25px 0;">
+                <label>أو ارفع صورة جديدة</label>
+                <div class="file-input-wrapper">
+                    <label for="editPhotoUpload" class="file-input-label">
+                        📁 اختر صورة
+                    </label>
+                    <input type="file" id="editPhotoUpload" accept="image/*" onchange="handleEditFileUpload(event)">
+                </div>
+                <img id="editImagePreview" class="image-preview" style="display: none;">
+            </div>
+
+            <div class="admin-buttons">
+                <button class="btn btn-primary" onclick="updateCaptain()">
+                    💾 حفظ التعديلات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Admin password (change this to your desired password)
+        const ADMIN_PASSWORD = 'saar2024';
+
+        let captains = [];
+        let currentEditId = null;
+        let uploadedImageData = null;
+
+        // Login function
+        function login(event) {
+            event.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminContainer').classList.add('active');
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                loadData();
+            } else {
+                document.getElementById('errorMessage').classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                setTimeout(() => {
+                    document.getElementById('errorMessage').classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                sessionStorage.removeItem('adminLoggedIn');
+                document.getElementById('adminContainer').classList.remove('active');
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        // Check if already logged in
+        function checkLogin() {
+            if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminContainer').classList.add('active');
+                loadData();
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalCaptains = captains.length;
+            const totalRides = captains.reduce((sum, c) => sum + c.rides, 0);
+            const topRides = captains.length > 0 ? Math.max(...captains.map(c => c.rides)) : 0;
+            const avgRides = totalCaptains > 0 ? Math.round(totalRides / totalCaptains) : 0;
+
+            document.getElementById('totalCaptains').textContent = totalCaptains;
+            document.getElementById('totalRides').textContent = totalRides;
+            document.getElementById('topRides').textContent = topRides;
+            document.getElementById('avgRides').textContent = avgRides;
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('saarCaptains');
+            if (saved) {
+                captains = JSON.parse(saved);
+            } else {
+                // Default sample data
+                captains = [
+                    { id: 1, name: "محمد أحمد السعيد", rides: 1250, photo: "https://randomuser.me/api/portraits/men/1.jpg" },
+                    { id: 2, name: "خالد عبدالله المطيري", rides: 1180, photo: "https://randomuser.me/api/portraits/men/2.jpg" },
+                    { id: 3, name: "عبدالرحمن فهد الشمري", rides: 1120, photo: "https://randomuser.me/api/portraits/men/3.jpg" },
+                    { id: 4, name: "سعد محمد القحطاني", rides: 1050, photo: "https://randomuser.me/api/portraits/men/4.jpg" },
+                    { id: 5, name: "فيصل عبدالعزيز الدوسري", rides: 990, photo: "https://randomuser.me/api/portraits/men/5.jpg" },
+                    { id: 6, name: "عبدالله سلمان العتيبي", rides: 945, photo: "https://randomuser.me/api/portraits/men/6.jpg" },
+                    { id: 7, name: "تركي فهد الشهري", rides: 890, photo: "https://randomuser.me/api/portraits/men/7.jpg" },
+                    { id: 8, name: "ماجد عبدالله الغامدي", rides: 850, photo: "https://randomuser.me/api/portraits/men/8.jpg" },
+                    { id: 9, name: "أحمد سعد الزهراني", rides: 820, photo: "https://randomuser.me/api/portraits/men/9.jpg" },
+                    { id: 10, name: "ناصر محمد الحربي", rides: 780, photo: "https://randomuser.me/api/portraits/men/10.jpg" }
+                ];
+                saveData();
+            }
+            captains.sort((a, b) => b.rides - a.rides);
+            renderTable();
+            updateStats();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('saarCaptains', JSON.stringify(captains));
+        }
+
+        // Handle file upload
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImageData = e.target.result;
+                    document.getElementById('imagePreview').src = uploadedImageData;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('captainPhoto').value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleEditFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImageData = e.target.result;
+                    document.getElementById('editImagePreview').src = uploadedImageData;
+                    document.getElementById('editImagePreview').style.display = 'block';
+                    document.getElementById('editCaptainPhoto').value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Add captain
+        function addCaptain() {
+            const name = document.getElementById('captainName').value.trim();
+            const rides = parseInt(document.getElementById('captainRides').value);
+            let photo = document.getElementById('captainPhoto').value.trim();
+
+            if (!name || isNaN(rides)) {
+                alert('الرجاء إدخال جميع البيانات المطلوبة');
+                return;
+            }
+
+            if (uploadedImageData) {
+                photo = uploadedImageData;
+            } else if (!photo) {
+                photo = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=18B7B0&color=fff&size=200';
+            }
+
+            const newId = captains.length > 0 ? Math.max(...captains.map(c => c.id)) + 1 : 1;
+
+            captains.push({ id: newId, name: name, rides: rides, photo: photo });
+
+            document.getElementById('captainName').value = '';
+            document.getElementById('captainRides').value = '';
+            document.getElementById('captainPhoto').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            uploadedImageData = null;
+
+            sortCaptains();
+            alert('تم إضافة الكابتن بنجاح! 🎉');
+        }
+
+        // Sort captains
+        function sortCaptains() {
+            captains.sort((a, b) => b.rides - a.rides);
+            saveData();
+            renderTable();
+            updateStats();
+        }
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('captainsTableBody');
+            tbody.innerHTML = '';
+
+            captains.forEach((captain, index) => {
+                const rank = index + 1;
+                const rankBadge = rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] : rank;
+
+                const row = `
+                    <tr>
+                        <td style="font-size: 1.5rem; font-weight: bold;">${rankBadge}</td>
+                        <td><img src="${captain.photo}" alt="${captain.name}" class="captain-avatar-small"></td>
+                        <td style="font-weight: 600;">${captain.name}</td>
+                        <td style="color: #18B7B0; font-weight: bold; font-size: 1.2rem;">${captain.rides}</td>
+                        <td>
+                            <button class="edit-btn" onclick="openEditModal(${captain.id})">✏️ تعديل</button>
+                            <button class="delete-btn" onclick="deleteCaptainDirect(${captain.id})">🗑️ حذف</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Open edit modal
+        function openEditModal(id) {
+            currentEditId = id;
+            const captain = captains.find(c => c.id === id);
+
+            document.getElementById('editCaptainName').value = captain.name;
+            document.getElementById('editCaptainRides').value = captain.rides;
+            document.getElementById('editCaptainPhoto').value = captain.photo.startsWith('data:') ? '' : captain.photo;
+
+            if (captain.photo.startsWith('data:')) {
+                document.getElementById('editImagePreview').src = captain.photo;
+                document.getElementById('editImagePreview').style.display = 'block';
+                uploadedImageData = captain.photo;
+            } else {
+                document.getElementById('editImagePreview').style.display = 'none';
+                uploadedImageData = null;
+            }
+
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+            currentEditId = null;
+            uploadedImageData = null;
+        }
+
+        // Update captain
+        function updateCaptain() {
+            if (!currentEditId) return;
+
+            const captain = captains.find(c => c.id === currentEditId);
+            captain.name = document.getElementById('editCaptainName').value.trim();
+            captain.rides = parseInt(document.getElementById('editCaptainRides').value);
+
+            let photo = document.getElementById('editCaptainPhoto').value.trim();
+            if (uploadedImageData) {
+                captain.photo = uploadedImageData;
+            } else if (photo) {
+                captain.photo = photo;
+            }
+
+            sortCaptains();
+            closeModal();
+            alert('تم تحديث البيانات بنجاح! ✅');
+        }
+
+        // Delete captain
+        function deleteCaptainDirect(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الكابتن؟')) {
+                captains = captains.filter(c => c.id !== id);
+                saveData();
+                renderTable();
+                updateStats();
+                alert('تم حذف الكابتن بنجاح! 🗑️');
+            }
+        }
+
+        // Reset data
+        function resetData() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟')) {
+                if (confirm('تأكيد أخير: سيتم حذف جميع بيانات الكباتن نهائياً!')) {
+                    captains = [];
+                    saveData();
+                    renderTable();
+                    updateStats();
+                    alert('تم مسح جميع البيانات! 🗑️');
+                }
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('editModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize
+        window.onload = checkLogin;
+    </script>
+</body>
+</html>

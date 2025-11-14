@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة أفضل 10 كباتن - شركة سار للتاكسي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 0;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header with Animation */
+        .header {
+            text-align: center;
+            color: white;
+            margin: 40px 0 30px;
+            animation: fadeInDown 0.8s ease;
+            position: relative;
+        }
+
+        .header::before {
+            content: '🏆';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+            background-size: 200% auto;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #18B7B0;
+            font-weight: bold;
+        }
+
+        /* Competition Stats */
+        .competition-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(24, 183, 176, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(24, 183, 176, 0.4);
+            border-color: #18B7B0;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #18B7B0;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: white;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Rewards Section */
+        .rewards-section {
+            background: linear-gradient(135deg, rgba(24, 183, 176, 0.2), rgba(20, 154, 148, 0.2));
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(24, 183, 176, 0.3);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .rewards-title {
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .reward-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease;
+        }
+
+        .reward-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            animation: shimmer 2s infinite;
+            background-size: 200% auto;
+        }
+
+        .reward-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #C0C0C0, #A8A8A8);
+        }
+
+        .reward-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #CD7F32, #B87333);
+        }
+
+        .reward-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .reward-rank {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            animation: rotate360 3s infinite;
+        }
+
+        .reward-position {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .reward-prize {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #18B7B0;
+            margin: 20px 0;
+        }
+
+        .reward-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Top 3 Winners - Enhanced Podium */
+        .top-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: end;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .winner-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.8s ease;
+        }
+
+        .winner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #18B7B0, #149a94);
+        }
+
+        .winner-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(24, 183, 176, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .winner-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .winner-card.rank-1 {
+            order: 2;
+            transform: scale(1.15);
+            animation: winner1 1s ease;
+        }
+
+        .winner-card.rank-1:hover {
+            transform: scale(1.2) translateY(-15px);
+        }
+
+        .winner-card.rank-1::before {
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            height: 10px;
+            animation: shimmer 2s infinite;
+            background-size: 200% auto;
+        }
+
+        .winner-card.rank-2 {
+            order: 1;
+            animation: winner2 1.2s ease;
+        }
+
+        .winner-card.rank-2::before {
+            background: linear-gradient(90deg, #C0C0C0, #A8A8A8);
+        }
+
+        .winner-card.rank-3 {
+            order: 3;
+            animation: winner3 1.4s ease;
+        }
+
+        .winner-card.rank-3::before {
+            background: linear-gradient(90deg, #CD7F32, #B87333);
+        }
+
+        .medal {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+        }
+
+        .winner-card.rank-1 .avatar-container {
+            width: 160px;
+            height: 160px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid #18B7B0;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .winner-card.rank-1 .avatar {
+            border-color: #FFD700;
+            border-width: 6px;
+            animation: glow 2s infinite;
+        }
+
+        .winner-card.rank-2 .avatar {
+            border-color: #C0C0C0;
+        }
+
+        .winner-card.rank-3 .avatar {
+            border-color: #CD7F32;
+        }
+
+        .avatar-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #18B7B0, transparent);
+            animation: rotate 3s linear infinite;
+            z-index: 0;
+        }
+
+        .winner-card.rank-1 .avatar-container::before {
+            background: linear-gradient(45deg, #FFD700, #FFA500, transparent);
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(24, 183, 176, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .winner-card.rank-1 .rank-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        .winner-card.rank-2 .rank-badge {
+            background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+        }
+
+        .winner-card.rank-3 .rank-badge {
+            background: linear-gradient(135deg, #CD7F32, #B87333);
+        }
+
+        .captain-name {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .winner-card.rank-1 .captain-name {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rides-count {
+            color: #18B7B0;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rides-number {
+            font-size: 2.5rem;
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .winner-card.rank-1 .rides-number {
+            font-size: 3rem;
+            color: #FFA500;
+        }
+
+        /* Ranks 4-10 - Enhanced List */
+        .remaining-ranks {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .remaining-ranks h3 {
+            color: #18B7B0;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .rank-item {
+            display: grid;
+            grid-template-columns: 70px 90px 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+            border-left: 6px solid #18B7B0;
+            position: relative;
+            overflow: hidden;
+            animation: slideInRight 0.6s ease;
+        }
+
+        .rank-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(24, 183, 176, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .rank-item:hover::before {
+            left: 100%;
+        }
+
+        .rank-item:hover {
+            background: white;
+            transform: translateX(-10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-left-width: 8px;
+        }
+
+        .rank-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .rank-avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .rank-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #18B7B0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .rank-avatar-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #18B7B0, transparent);
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+        }
+
+        .rank-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rank-captain-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .rank-rides {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .rank-rides-number {
+            color: #18B7B0;
+            font-weight: bold;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes winner1 {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-100px);
+            }
+            60% {
+                transform: scale(1.2) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.15) translateY(0);
+            }
+        }
+
+        @keyframes winner2 {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateX(-100px);
+            }
+            60% {
+                transform: scale(1.1) translateX(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateX(0);
+            }
+        }
+
+        @keyframes winner3 {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateX(100px);
+            }
+            60% {
+                transform: scale(1.1) translateX(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header::before {
+                font-size: 3rem;
+                top: -30px;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .competition-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .rewards-section {
+                padding: 25px 15px;
+            }
+
+            .rewards-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .rewards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .reward-card {
+                padding: 25px;
+            }
+
+            .reward-rank {
+                font-size: 3.5rem;
+            }
+
+            .reward-position {
+                font-size: 1.2rem;
+            }
+
+            .reward-prize {
+                font-size: 2rem;
+            }
+
+            .top-three {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .winner-card {
+                padding: 25px 15px;
+            }
+
+            .winner-card.rank-1 {
+                order: 1;
+                transform: scale(1);
+            }
+
+            .winner-card.rank-1:hover {
+                transform: scale(1.02) translateY(-10px);
+            }
+
+            .winner-card.rank-2 {
+                order: 2;
+            }
+
+            .winner-card.rank-3 {
+                order: 3;
+            }
+
+            .medal {
+                font-size: 3rem;
+            }
+
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+            }
+
+            .winner-card.rank-1 .avatar-container {
+                width: 130px;
+                height: 130px;
+            }
+
+            .captain-name {
+                font-size: 1.3rem;
+            }
+
+            .winner-card.rank-1 .captain-name {
+                font-size: 1.5rem;
+            }
+
+            .rides-number {
+                font-size: 2rem;
+            }
+
+            .winner-card.rank-1 .rides-number {
+                font-size: 2.3rem;
+            }
+
+            .remaining-ranks {
+                padding: 20px 15px;
+            }
+
+            .remaining-ranks h3 {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+            }
+
+            .rank-item {
+                grid-template-columns: 50px 70px 1fr;
+                gap: 12px;
+                padding: 15px;
+                border-left-width: 4px;
+            }
+
+            .rank-item:hover {
+                transform: translateX(-5px) scale(1.01);
+            }
+
+            .rank-number {
+                font-size: 2rem;
+            }
+
+            .rank-avatar-container {
+                width: 65px;
+                height: 65px;
+            }
+
+            .rank-captain-name {
+                font-size: 1.1rem;
+            }
+
+            .rank-rides {
+                font-size: 0.85rem;
+            }
+
+            .rank-rides-number {
+                font-size: 1.5rem;
+                margin-top: 10px;
+                grid-column: 2 / -1;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header {
+                margin: 60px 0 20px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .competition-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .rank-item {
+                grid-template-columns: 40px 1fr;
+                gap: 10px;
+            }
+
+            .rank-avatar-container {
+                grid-column: 1 / -1;
+                width: 80px;
+                height: 80px;
+                margin: 10px auto;
+            }
+
+            .rank-info {
+                grid-column: 1 / -1;
+                text-align: center;
+            }
+
+            .rank-rides-number {
+                grid-column: 1 / -1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>مسابقة أفضل 10 كباتن</h1>
+            <p>شركة سار للتاكسي</p>
+        </div>
+
+        <!-- Competition Stats -->
+        <div class="competition-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👨‍✈️</div>
+                <div class="stat-number" id="totalCaptains">0</div>
+                <div class="stat-label">إجمالي الكباتن</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚕</div>
+                <div class="stat-number" id="totalRides">0</div>
+                <div class="stat-label">إجمالي الرحلات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number" id="topRides">0</div>
+                <div class="stat-label">أعلى رحلات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-number" id="avgRides">0</div>
+                <div class="stat-label">متوسط الرحلات</div>
+            </div>
+        </div>
+
+        <!-- Rewards Section -->
+        <div class="rewards-section">
+            <div class="rewards-title">
+                🎁 الجوائز والمكافآت
+            </div>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-rank">🥇</div>
+                    <div class="reward-position">المركز الأول</div>
+                    <div class="reward-prize">50,000 ريال</div>
+                    <div class="reward-description">
+                        + شهادة تقدير
+                        <br>+ سيارة جديدة للعمل
+                        <br>+ بونص إضافي 10%
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-rank">🥈</div>
+                    <div class="reward-position">المركز الثاني</div>
+                    <div class="reward-prize">30,000 ريال</div>
+                    <div class="reward-description">
+                        + شهادة تقدير
+                        <br>+ صيانة مجانية سنة
+                        <br>+ بونص إضافي 7%
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-rank">🥉</div>
+                    <div class="reward-position">المركز الثالث</div>
+                    <div class="reward-prize">20,000 ريال</div>
+                    <div class="reward-description">
+                        + شهادة تقدير
+                        <br>+ كوبونات وقود
+                        <br>+ بونص إضافي 5%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard">
+            <!-- Top 3 Winners -->
+            <div class="top-three" id="topThree">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Ranks 4-10 -->
+            <div class="remaining-ranks">
+                <h3>🌟 الكباتن المميزون (المراكز 4-10)</h3>
+                <div id="remainingRanks">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 شركة سار للتاكسي - جميع الحقوق محفوظة</p>
+            <p>مسابقة أفضل 10 كباتن للشهر</p>
+        </div>
+    </div>
+
+    <script>
+        let captains = [];
+
+        // Animate counter
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.round(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.round(current);
+                }
+            }, 16);
+        }
+
+        // Update statistics with animation
+        function updateStats() {
+            const totalCaptains = captains.length;
+            const totalRides = captains.reduce((sum, c) => sum + c.rides, 0);
+            const topRides = captains.length > 0 ? Math.max(...captains.map(c => c.rides)) : 0;
+            const avgRides = totalCaptains > 0 ? Math.round(totalRides / totalCaptains) : 0;
+
+            animateCounter(document.getElementById('totalCaptains'), totalCaptains);
+            animateCounter(document.getElementById('totalRides'), totalRides);
+            animateCounter(document.getElementById('topRides'), topRides);
+            animateCounter(document.getElementById('avgRides'), avgRides);
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('saarCaptains');
+            if (saved) {
+                captains = JSON.parse(saved);
+            } else {
+                // Default sample data
+                captains = [
+                    {
+                        id: 1,
+                        name: "محمد أحمد السعيد",
+                        rides: 1250,
+                        photo: "https://randomuser.me/api/portraits/men/1.jpg"
+                    },
+                    {
+                        id: 2,
+                        name: "خالد عبدالله المطيري",
+                        rides: 1180,
+                        photo: "https://randomuser.me/api/portraits/men/2.jpg"
+                    },
+                    {
+                        id: 3,
+                        name: "عبدالرحمن فهد الشمري",
+                        rides: 1120,
+                        photo: "https://randomuser.me/api/portraits/men/3.jpg"
+                    },
+                    {
+                        id: 4,
+                        name: "سعد محمد القحطاني",
+                        rides: 1050,
+                        photo: "https://randomuser.me/api/portraits/men/4.jpg"
+                    },
+                    {
+                        id: 5,
+                        name: "فيصل عبدالعزيز الدوسري",
+                        rides: 990,
+                        photo: "https://randomuser.me/api/portraits/men/5.jpg"
+                    },
+                    {
+                        id: 6,
+                        name: "عبدالله سلمان العتيبي",
+                        rides: 945,
+                        photo: "https://randomuser.me/api/portraits/men/6.jpg"
+                    },
+                    {
+                        id: 7,
+                        name: "تركي فهد الشهري",
+                        rides: 890,
+                        photo: "https://randomuser.me/api/portraits/men/7.jpg"
+                    },
+                    {
+                        id: 8,
+                        name: "ماجد عبدالله الغامدي",
+                        rides: 850,
+                        photo: "https://randomuser.me/api/portraits/men/8.jpg"
+                    },
+                    {
+                        id: 9,
+                        name: "أحمد سعد الزهراني",
+                        rides: 820,
+                        photo: "https://randomuser.me/api/portraits/men/9.jpg"
+                    },
+                    {
+                        id: 10,
+                        name: "ناصر محمد الحربي",
+                        rides: 780,
+                        photo: "https://randomuser.me/api/portraits/men/10.jpg"
+                    }
+                ];
+            }
+            captains.sort((a, b) => b.rides - a.rides);
+            renderLeaderboard();
+            updateStats();
+        }
+
+        // Render leaderboard
+        function renderLeaderboard() {
+            const topThree = document.getElementById('topThree');
+            const remainingRanks = document.getElementById('remainingRanks');
+
+            topThree.innerHTML = '';
+            remainingRanks.innerHTML = '';
+
+            const medals = ['🥇', '🥈', '🥉'];
+
+            // Render top 3
+            captains.slice(0, 3).forEach((captain, index) => {
+                const rank = index + 1;
+                const card = `
+                    <div class="winner-card rank-${rank}">
+                        <div class="medal">${medals[index]}</div>
+                        <div class="rank-badge">المركز ${rank}</div>
+                        <div class="avatar-container">
+                            <img src="${captain.photo}" alt="${captain.name}" class="avatar">
+                        </div>
+                        <div class="captain-name">${captain.name}</div>
+                        <div class="rides-count">
+                            عدد الرحلات
+                            <span class="rides-number">${captain.rides}</span>
+                        </div>
+                    </div>
+                `;
+                topThree.innerHTML += card;
+            });
+
+            // Render ranks 4-10
+            captains.slice(3, 10).forEach((captain, index) => {
+                const rank = index + 4;
+                const item = `
+                    <div class="rank-item">
+                        <div class="rank-number">${rank}</div>
+                        <div class="rank-avatar-container">
+                            <img src="${captain.photo}" alt="${captain.name}" class="rank-avatar">
+                        </div>
+                        <div class="rank-info">
+                            <div class="rank-captain-name">${captain.name}</div>
+                            <div class="rank-rides">عدد الرحلات المكتملة</div>
+                        </div>
+                        <div class="rank-rides-number">${captain.rides}</div>
+                    </div>
+                `;
+                remainingRanks.innerHTML += item;
+            });
+
+            if (captains.length < 4) {
+                remainingRanks.innerHTML = '<p style="text-align: center; color: #6c757d; padding: 30px;">لا يوجد كباتن إضافيون في هذه الفئة</p>';
+            }
+        }
+
+        // Auto-refresh every 30 seconds to check for updates
+        setInterval(loadData, 30000);
+
+        // Initialize on page load
+        window.onload = loadData;
+    </script>
+</body>
+</html>

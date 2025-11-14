@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; url=customer-view.html">
+    <title>مسابقة أفضل 10 كباتن - شركة سار للتاكسي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+
+        .redirect-container {
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .redirect-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 3s infinite;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(24, 183, 176, 0.3);
+            border-top-color: #18B7B0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .redirect-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #18B7B0, #149a94);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(24, 183, 176, 0.4);
+        }
+
+        .redirect-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(24, 183, 176, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="redirect-container">
+        <h1>🏆 مسابقة أفضل 10 كباتن</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 10px;">شركة سار للتاكسي</p>
+        <div class="loader"></div>
+        <p style="font-size: 1rem; opacity: 0.9;">جاري التحميل...</p>
+        <a href="customer-view.html" class="redirect-link">
+            انقر هنا إذا لم يتم التحميل تلقائياً
+        </a>
+    </div>
+
+    <script>
+        // Redirect after 1 second
+        setTimeout(() => {
+            window.location.href = 'customer-view.html';
+        }, 1000);
+    </script>
+</body>
+</html>
